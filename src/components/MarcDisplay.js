@@ -1,38 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { parseMarcXml } from '../marc';
 import css from './MarcDisplay.css';
-
-
-// Elements are matched by local name in any namespace, so this works
-// whether or not the document uses the MARC21 slim namespace or a prefix.
-const childElements = (node, localName) => Array.from(node.children)
-  .filter(n => n.localName === localName);
-
-// Blank indicators are shown as '#', following Library of Congress convention.
-const indicator = (s) => (!s || s === ' ' ? '#' : s);
-
-const parseMarcXml = (xml) => {
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const error = doc.getElementsByTagName('parsererror')[0];
-  if (error) throw new Error(error.textContent);
-
-  return Array.from(doc.getElementsByTagNameNS('*', 'record')).map(record => ({
-    leader: childElements(record, 'leader')[0]?.textContent,
-    controlFields: childElements(record, 'controlfield').map(cf => ({
-      tag: cf.getAttribute('tag'),
-      value: cf.textContent,
-    })),
-    dataFields: childElements(record, 'datafield').map(df => ({
-      tag: df.getAttribute('tag'),
-      ind1: indicator(df.getAttribute('ind1')),
-      ind2: indicator(df.getAttribute('ind2')),
-      subfields: childElements(df, 'subfield').map(sf => ({
-        code: sf.getAttribute('code'),
-        value: sf.textContent,
-      })),
-    })),
-  }));
-};
 
 
 // Each line is a two-column flex row: the tag (and indicators) on the left,

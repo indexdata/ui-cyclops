@@ -6,6 +6,7 @@ import { Pane, LoadingPane, IconButton, Row, Col, Headline, KeyValue, Button, Bu
 import ActionSection from './ActionSection';
 import MarcDisplay from '../components/MarcDisplay';
 import { mutateWithCallout } from '../util';
+import { holdingCounts } from '../marc';
 import css from './SpectreView.css';
 import packageInfo from '../../package';
 
@@ -40,6 +41,21 @@ function SpectreView({ loaded, match, project, spectre, mutator }) {
   const onChangeFund = (fund) => decide({ fund }, 'ui-cyclops.spectre.set-fund', { fund: nameOf(project.funds, fund) });
   const onChangeTrack = (track) => decide({ track }, 'ui-cyclops.spectre.set-track', { track: nameOf(project.tracks, track) });
   const onDecide = () => decide({ decision: true }, 'ui-cyclops.spectre.decision');
+
+  // e.g. "4 vendor holdings (3 HathiTrust, 1 Internet Archive)", with the
+  // total from the spectre's <kind>_holdings_count and the breakdown from
+  // the source record, omitted if it names no sources.
+  const sourceCounts = holdingCounts(spectre.source_record);
+  const holdingsWithBreakdown = (kind) => intl.formatMessage(
+    { id: `ui-cyclops.spectre.holdings.${kind}${sourceCounts[kind].length ? '_with_breakdown' : ''}` },
+    {
+      count: spectre[`${kind}_holdings_count`],
+      sources: intl.formatList(
+        sourceCounts[kind].map(entry => intl.formatMessage({ id: 'ui-cyclops.spectre.holdings.source-entry' }, entry)),
+        { type: 'unit' },
+      ),
+    },
+  );
 
   const renderActionMenu = ({ onToggle }) => (
     <Button
@@ -127,9 +143,9 @@ function SpectreView({ loaded, match, project, spectre, mutator }) {
         <Col xs={6} className={css.miniPane}>
           <Headline tag="h3"><FormattedMessage id="ui-cyclops.spectre.holdings.heading" values={{ count: spectre.holdings_count }} /></Headline>
           <ul className={css.noDecoration}>
-            <li><FormattedMessage id="ui-cyclops.spectre.holdings.library" values={{ count: spectre.library_holdings_count }} /></li>
-            <li><FormattedMessage id="ui-cyclops.spectre.holdings.online-database" values={{ count: spectre.online_database_holdings_count }} /></li>
-            <li><FormattedMessage id="ui-cyclops.spectre.holdings.vendor" values={{ count: spectre.vendor_holdings_count }} /></li>
+            {['library', 'online_database', 'vendor'].map(kind => (
+              <li key={kind}>{holdingsWithBreakdown(kind)}</li>
+            ))}
           </ul>
         </Col>
       </Row>
