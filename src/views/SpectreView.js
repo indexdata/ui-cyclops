@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useCallout } from '@folio/stripes/core';
 import XMLViewer from 'react-xml-viewer';
-import { Pane, LoadingPane, IconButton, Row, Col, Headline, KeyValue, Button, Icon, Modal } from '@folio/stripes/components';
+import { Pane, LoadingPane, IconButton, Row, Col, Headline, KeyValue, Button, ButtonGroup, Icon, Modal } from '@folio/stripes/components';
 import ActionSection from './ActionSection';
+import MarcDisplay from '../components/MarcDisplay';
 import { mutateWithCallout } from '../util';
 import css from './SpectreView.css';
 import packageInfo from '../../package';
@@ -12,6 +13,7 @@ function SpectreView({ loaded, match, project, spectre, mutator }) {
   const callout = useCallout();
   const intl = useIntl();
   const [showSourceRecord, setShowSourceRecord] = useState(false);
+  const [sourceTab, setSourceTab] = useState('marc');
 
   if (!loaded) return <LoadingPane />;
 
@@ -71,11 +73,28 @@ function SpectreView({ loaded, match, project, spectre, mutator }) {
         size="large"
         label={<FormattedMessage id="ui-cyclops.spectre.source-record.heading" />}
       >
-        <XMLViewer
-          xml={spectre.source_record || ''}
-          collapsible
-          invalidXml={<pre className={css.sourceRecord}>{spectre.source_record}</pre>}
-        />
+        <div className={css.sourceTabs}>
+          <ButtonGroup>
+            {['marc', 'marcxml'].map(tab => (
+              <Button
+                key={tab}
+                buttonStyle={sourceTab === tab ? 'primary' : 'default'}
+                aria-pressed={sourceTab === tab}
+                onClick={() => setSourceTab(tab)}
+              >
+                <FormattedMessage id={`ui-cyclops.spectre.source-record.tab.${tab}`} />
+              </Button>
+            ))}
+          </ButtonGroup>
+        </div>
+        {sourceTab === 'marc' ?
+          <MarcDisplay marcxml={spectre.source_record || ''} /> :
+          <XMLViewer
+            xml={spectre.source_record || ''}
+            collapsible
+            invalidXml={<pre className={css.sourceRecord}>{spectre.source_record}</pre>}
+          />
+        }
       </Modal>
       <Row>
         <Col xs={6} className={css.miniPane}>
