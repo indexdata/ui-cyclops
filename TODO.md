@@ -87,11 +87,11 @@
 * Show names of libraries/databases/vendors in full-spectre pane
 * In the Spectre pane, we hide dropdowns for which there are no values
 * Remove the unused email icon and three-dots menu from the Action pane
+* Editing a list field in a project ignores empty fields
 
 ## To be done
 
 * Support new `object_filter` element in the Project object
 * Consistent nomenclature for display-name vs. tag
-* Editing a list field in the project should ignore empties
 * Implement server-side auto-filtering
 

@@ -47,6 +47,22 @@ export function idCond(spectreId) {
   return { type: 'term', field: 'id', rel: 'eq', value: Number(spectreId) };
 }
 
+// The project fields that are edited as lists of { id } entries.
+const PROJECT_LIST_FIELDS = ['funds', 'tracks', 'origins', 'destinations'];
+
+// A project record as it should be saved: entries in its list fields that
+// have no id are dropped. Such entries come from pressing a list's Add button
+// and then not choosing a value, which should leave the list unchanged.
+export function withoutEmptyListEntries(project) {
+  const result = { ...project };
+  PROJECT_LIST_FIELDS.forEach(field => {
+    if (Array.isArray(project[field])) {
+      result[field] = project[field].filter(entry => entry?.id);
+    }
+  });
+  return result;
+}
+
 // The schemes that execute what follows them rather than locating something.
 const EXECUTABLE_SCHEMES = ['javascript', 'data', 'vbscript'];
 

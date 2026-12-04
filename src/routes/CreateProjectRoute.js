@@ -2,7 +2,7 @@ import React from 'react';
 import { useHistory } from 'react-router-dom';
 import { stripesConnect, useCallout } from '@folio/stripes/core';
 import ProjectForm from '../forms/ProjectForm';
-import { mutateWithCallout } from '../util';
+import { mutateWithCallout, withoutEmptyListEntries } from '../util';
 
 function CreateProjectRoute({ resources, mutator }) {
   const history = useHistory();
@@ -15,10 +15,11 @@ function CreateProjectRoute({ resources, mutator }) {
   const handleSubmit = async (record) => {
     // The controlled vocabularies only edit fund and track IDs; the server
     // does not need (and we do not retain) the human-readable `name` of each.
+    const nonEmpty = withoutEmptyListEntries(record);
     const normalized = {
-      ...record,
-      funds: (record.funds || []).map(({ id }) => ({ id })),
-      tracks: (record.tracks || []).map(({ id }) => ({ id })),
+      ...nonEmpty,
+      funds: (nonEmpty.funds || []).map(({ id }) => ({ id })),
+      tracks: (nonEmpty.tracks || []).map(({ id }) => ({ id })),
     };
 
     // The created project's id comes back on the response, and is what the

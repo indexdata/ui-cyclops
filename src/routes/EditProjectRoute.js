@@ -2,7 +2,7 @@ import React from 'react';
 import { useHistory } from 'react-router-dom';
 import { stripesConnect, useCallout } from '@folio/stripes/core';
 import ProjectForm from '../forms/ProjectForm';
-import { mutateWithCallout } from '../util';
+import { mutateWithCallout, withoutEmptyListEntries } from '../util';
 
 function EditProjectRoute({ resources, mutator, match }) {
   const history = useHistory();
@@ -13,7 +13,7 @@ function EditProjectRoute({ resources, mutator, match }) {
   };
 
   const handleSubmit = async (record) => {
-    const updated = await mutateWithCallout(callout, () => mutator.project.PUT(record), {
+    const updated = await mutateWithCallout(callout, () => mutator.project.PUT(withoutEmptyListEntries(record)), {
       values: { name: record.name || record.id },
       successId: 'ui-cyclops.project.update.success',
       failureId: 'ui-cyclops.project.update.failure',
