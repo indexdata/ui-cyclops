@@ -83,12 +83,12 @@
 ## 2026-12-04
 
 * Show source record in a MARC line format; MARCXML is still available.
+* Library holdings "0 in 0" now shows just as "0"
 
 ## To be done
 
 * Support new `object_filter` element in the Project object
 * Consistent nomenclature for display-name vs. tag
-* Library holdings "0 in 0" should just be "0"
 * Show names of Databases/Vendors in full-spectre pane
 * Editing a list field in the project should ignore empties
 * In Spectre pane, hide dropdowns for which there are no values
