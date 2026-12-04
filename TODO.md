@@ -86,6 +86,7 @@
 * Library holdings "0 in 0" now shows just as "0"
 * Show names of libraries/databases/vendors in full-spectre pane
 * In the Spectre pane, we hide dropdowns for which there are no values
+* Remove the unused email icon and three-dots menu from the Action pane
 
 ## To be done
 

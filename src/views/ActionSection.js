@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FormattedMessage } from 'react-intl';
-import { IconButton, Row, Col, Button, Select } from '@folio/stripes/components';
+import { Row, Col, Button, Select } from '@folio/stripes/components';
 import { useNav } from '../NavContext';
 
 // The dropdowns all offer the same thing: one of the { id, name } entries
@@ -68,7 +68,7 @@ function ActionSection({ project, spectre, onChangeFund, onChangeTrack, onDecide
 
   return (
     <Row>
-      <Col xs={2} style={{ paddingTop: '1.7em' }}>
+      <Col xs={4} style={{ paddingTop: '1.7em' }}>
         <Button
           type="button"
           disabled={!!spectre?.decision || (!!selects.fund && !fund)}
@@ -83,15 +83,6 @@ function ActionSection({ project, spectre, onChangeFund, onChangeTrack, onDecide
             {row.map(name => <Col key={name} xs={6}>{selects[name]}</Col>)}
           </Row>
         ))}
-      </Col>
-      <Col xs={2} style={{ paddingTop: '1.7em' }}>
-        <div>
-          <IconButton icon="envelope" />
-        </div>
-        <br />
-        <div>
-          <Button type="button">...</Button>
-        </div>
       </Col>
     </Row>
   );
