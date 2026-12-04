@@ -84,6 +84,8 @@
   "spectre.actions.heading": "Actions",
   "spectre.view-source-record": "View source record",
   "spectre.source-record.heading": "Source record",
+  "spectre.source-record.tab.marc": "MARC",
+  "spectre.source-record.tab.marcxml": "MARCXML",
   "spectre.close.aria-label": "Close spectre",
   "field.select": "Select?",
   "select.aria-label": "Select spectre: {title}",

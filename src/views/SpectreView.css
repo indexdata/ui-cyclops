@@ -20,6 +20,12 @@ ul.noDecoration li {
     list-style-type: none;
 }
 
+.sourceTabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1em;
+}
+
 pre.sourceRecord {
     white-space: pre-wrap;
     word-break: break-word;
