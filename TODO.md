@@ -82,7 +82,7 @@
 
 ## 2026-12-04
 
-* Show source record (optionally?) in a MARC line format; MARCXML is still available.
+* Show source record in a MARC line format; MARCXML is still available.
 
 ## To be done
 
