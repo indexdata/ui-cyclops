@@ -41,24 +41,48 @@ function ActionSection({ project, spectre, onChangeFund, onChangeTrack, onDecide
     onChangeTrack(e.target.value);
   };
 
+  // A dropdown is shown only if the project defines values for it.
+  const selects = {
+    fund: project.funds?.length > 0 &&
+      <Select label={<FormattedMessage id="ui-cyclops.field.fund" />} dataOptions={options(project.funds)} value={fund} onChange={handleChangeFund} />,
+    origin: project.origins?.length > 0 &&
+      <Select label={<FormattedMessage id="ui-cyclops.action.origin" />} dataOptions={options(project.origins)} />,
+    track: project.tracks?.length > 0 &&
+      <Select label={<FormattedMessage id="ui-cyclops.field.track" />} dataOptions={options(project.tracks)} value={track} onChange={handleChangeTrack} />,
+    destination: project.destinations?.length > 0 &&
+      <Select label={<FormattedMessage id="ui-cyclops.action.destination" />} dataOptions={options(project.destinations)} />,
+  };
+
+  // The dropdowns sit in a two-by-two grid, each keeping its place when others
+  // are missing. But if both dropdowns on one diagonal are missing, the two
+  // that remain are on different rows and in different columns, so they are
+  // brought together on a single row, still in their own columns.
+  let layout;
+  if (!selects.track && !selects.origin) {
+    layout = [['fund', 'destination']];
+  } else if (!selects.fund && !selects.destination) {
+    layout = [['origin', 'track']];
+  } else {
+    layout = [['fund', 'track'], ['origin', 'destination']];
+  }
+
   return (
     <Row>
       <Col xs={2} style={{ paddingTop: '1.7em' }}>
         <Button
           type="button"
-          disabled={!!spectre?.decision || !fund}
+          disabled={!!spectre?.decision || (!!selects.fund && !fund)}
           onClick={onDecide}
         >
           {actionName || <FormattedMessage id="ui-cyclops.action.default" />}
         </Button>
       </Col>
-      <Col xs={4}>
-        <Select label={<FormattedMessage id="ui-cyclops.field.fund" />} dataOptions={options(project.funds)} value={fund} onChange={handleChangeFund} />
-        <Select label={<FormattedMessage id="ui-cyclops.field.track" />} dataOptions={options(project.tracks)} value={track} onChange={handleChangeTrack} />
-      </Col>
-      <Col xs={4}>
-        <Select label={<FormattedMessage id="ui-cyclops.action.origin" />} dataOptions={options(project.origins)} />
-        <Select label={<FormattedMessage id="ui-cyclops.action.destination" />} dataOptions={options(project.destinations)} />
+      <Col xs={8}>
+        {layout.filter(row => row.some(name => selects[name])).map(row => (
+          <Row key={row.join()}>
+            {row.map(name => <Col key={name} xs={6}>{selects[name]}</Col>)}
+          </Row>
+        ))}
       </Col>
       <Col xs={2} style={{ paddingTop: '1.7em' }}>
         <div>
