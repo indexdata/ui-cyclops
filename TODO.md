@@ -85,4 +85,9 @@
 * Support new `filter` element in the Project object
 * Consistent nomenclature for display-name vs. tag
 * Show source record (optionally?) in a line format
+* Library holdings "0 in 0" should just be "0"
+* Show names of Databases/Vendors in full-spectre pane
+* Editing a list field in the project should ignore empties
+* In Spectre pane, hide dropdowns for which there are no values
+* Implement server-side auto-filtering
 
