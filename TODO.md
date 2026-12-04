@@ -82,7 +82,7 @@
 
 ## To be done
 
-* Support new `filter` element in the Project object
+* Support new `object_filter` element in the Project object
 * Consistent nomenclature for display-name vs. tag
 * Show source record (optionally?) in a line format
 * Library holdings "0 in 0" should just be "0"
