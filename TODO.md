@@ -89,9 +89,11 @@
 * Remove the unused email icon and three-dots menu from the Action pane
 * Editing a list field in a project ignores empty fields
 
+## 2026-12-05
+
+* Support new `object_filter` element in the Project object, with server-side filtering
+
 ## To be done
 
-* Support new `object_filter` element in the Project object
 * Consistent nomenclature for display-name vs. tag
-* Implement server-side auto-filtering
 

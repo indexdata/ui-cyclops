@@ -24,11 +24,14 @@ function EditProjectRoute({ resources, mutator, match }) {
   const projectResource = resources.project;
   const fundsResource = resources.funds;
   const tracksResource = resources.tracks;
+  const filtersResource = resources.filters;
   const loaded = (projectResource && projectResource.hasLoaded &&
                   fundsResource && fundsResource.hasLoaded &&
-                  tracksResource && tracksResource.hasLoaded);
+                  tracksResource && tracksResource.hasLoaded &&
+                  filtersResource && filtersResource.hasLoaded);
   const funds = (fundsResource.records[0] || {}).funds || [];
   const tracks = (tracksResource.records[0] || {}).tracks || [];
+  const filters = (filtersResource.records[0] || {}).filters || [];
   const project = projectResource.records[0];
 
   return <ProjectForm
@@ -36,6 +39,7 @@ function EditProjectRoute({ resources, mutator, match }) {
     initialValues={project}
     funds={funds}
     tracks={tracks}
+    filters={filters}
     onSubmit={handleSubmit}
     onClose={handleClose}
   />;
@@ -56,6 +60,11 @@ EditProjectRoute.manifest = Object.freeze({
   tracks: {
     type: 'okapi',
     path: 'cyclops/tracks',
+  },
+  filters: {
+    type: 'okapi',
+    path: 'cyclops/filters',
+    params: { project: ':{projectId}' },
   },
 });
 

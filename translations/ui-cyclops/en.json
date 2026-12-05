@@ -17,6 +17,7 @@
   "project.field.name": "Project name",
   "project.field.id": "Alt name (583)",
   "project.field.mou_link": "MOU (link)",
+  "project.field.object_filter": "Automatically applied filter",
   "project.field.funds": "Funds",
   "project.field.people": "People",
   "project.field.action": "Action",

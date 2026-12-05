@@ -65,11 +65,22 @@ const LOCATION_OPTIONS = [
   { value: 'nyu', label: 'New York University' },
 ];
 
-function ProjectForm({ loaded, project, initialValues, handleSubmit, onClose, pristine, submitting, funds = [], tracks = [] }) {
+function ProjectForm({ loaded, project, initialValues, handleSubmit, onClose, pristine, submitting, funds = [], tracks = [], filters = [] }) {
   const intl = useIntl();
   const name = initialValues?.name;
   const fundOptions = funds.map(f => ({ value: f.id, label: f.name }));
   const trackOptions = tracks.map(t => ({ value: t.id, label: t.name }));
+
+  // The object filter must be one of the project's own filters, or none. A
+  // project's current filter that is no longer defined is still offered, so
+  // that saving the form does not silently discard it.
+  const filterNames = filters.map(f => f.filter);
+  const currentFilter = initialValues?.object_filter;
+  if (currentFilter && !filterNames.includes(currentFilter)) filterNames.push(currentFilter);
+  const filterOptions = [
+    { value: '', label: '' },
+    ...filterNames.map(f => ({ value: f, label: f })),
+  ];
   const actionOptions = [
     // Leading empty option so the dropdown reads as empty until a value is
     // chosen, rather than defaulting to displaying the first action name.
@@ -101,6 +112,12 @@ function ProjectForm({ loaded, project, initialValues, handleSubmit, onClose, pr
                   <CF tag="action.id" i18nTag="action" xs={3} component={Select} dataOptions={actionOptions} />
                 </Row>
                 <RCF tag="mou_link" />
+                <RCF
+                  tag="object_filter"
+                  component={Select}
+                  dataOptions={filterOptions}
+                  disabled={filterNames.length === 0}
+                />
                 <Row>
                   <CLF
                     tag="funds"

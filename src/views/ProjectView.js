@@ -40,6 +40,7 @@ function renderProject(baseProject) {
         <CKV rec={project} tag="action" xs={3} formatFn={(value) => value.name} />
       </Row>
       <RCKV rec={project} tag="mou_link" formatFn={x => <a target="_blank" rel="noreferrer" href={safeUrl(x)}>{x}</a>} />
+      <RCKV rec={project} tag="object_filter" />
       <Row>
         <CKV
           rec={project}
