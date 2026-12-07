@@ -82,16 +82,16 @@
 
 ## 2026-12-04
 
-* Show source record in a MARC line format; MARCXML is still available
-* Library holdings "0 in 0" now shows just as "0"
-* Show names of libraries/databases/vendors in full-spectre pane
-* In the Spectre pane, we hide dropdowns for which there are no values
-* Remove the unused email icon and three-dots menu from the Action pane
-* Editing a list field in a project ignores empty fields
+* **DONE** Show source record in a MARC line format; MARCXML is still available
+* **DONE** Library holdings "0 in 0" now shows just as "0"
+* **DONE** Show names of libraries/databases/vendors in full-spectre pane
+* **DONE** In the Spectre pane, we hide dropdowns for which there are no values
+* **DONE** Remove the unused email icon and three-dots menu from the Action pane
+* **DONE** Editing a list field in a project ignores empty fields
 
 ## 2026-12-05
 
-* Support new `object_filter` element in the Project object, with server-side filtering
+* **DONE** Support new `object_filter` element in the Project object, with server-side filtering
 
 ## To be done
 
