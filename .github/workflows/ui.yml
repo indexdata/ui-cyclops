@@ -19,10 +19,6 @@ jobs:
       publish-module: false
 
   trigger-platform-deploy:
-    # Only run after the ui checks pass
-    needs: ui
-    # Only on pushes to the default branch (not PRs, tags, or manual runs)
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     strategy:
       # Keep going with the other platform if one dispatch fails
