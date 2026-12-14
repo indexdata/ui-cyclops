@@ -27,8 +27,8 @@ jobs:
         include:
           - repo: platform-cyclops-dev
             ref: main
-          - repo: platform-folio-dev-new
-            ref: test
+          #- repo: platform-folio-dev-new
+          #  ref: test
     steps:
       - name: Get GitHub App token for ${{ matrix.repo }}
         id: app-token
