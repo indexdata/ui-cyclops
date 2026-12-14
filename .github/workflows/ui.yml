@@ -17,3 +17,37 @@ jobs:
       generate-module-descriptor: false
       publish-module-descriptor: false
       publish-module: false
+
+  trigger-platform-deploy:
+    # Only run after the ui checks pass
+    needs: ui
+    # Only on pushes to the default branch (not PRs, tags, or manual runs)
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    strategy:
+      # Keep going with the other platform if one dispatch fails
+      fail-fast: false
+      matrix:
+        include:
+          - repo: platform-cyclops-dev
+            ref: main
+          - repo: platform-folio-dev-new
+            ref: test
+    steps:
+      - name: Get GitHub App token for ${{ matrix.repo }}
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.ID_WF_TOKEN_DISPATCH_ID }}
+          private-key: ${{ secrets.ID_WF_TOKEN_DISPATCH_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ matrix.repo }}
+
+      - name: Dispatch bundle-deploy in ${{ matrix.repo }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh workflow run bundle-deploy.yml \
+            --repo "${{ github.repository_owner }}/${{ matrix.repo }}" \
+            --ref "${{ matrix.ref }}"
+          echo "Triggered bundle-deploy in ${{ matrix.repo }}@${{ matrix.ref }} for commit ${{ github.sha }}"
